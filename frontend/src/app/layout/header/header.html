@@ -1,0 +1,11 @@
+<header class="container bar">
+  <a class="logo" routerLink="/">Yury</a>
+  <nav aria-label="Main menu">
+    @for (link of links; track link.path) {
+      @let active = sections.active() === link.path;
+      <a [routerLink]="link.path" [class.active]="active" [attr.aria-current]="active || null">{{
+        link.label
+      }}</a>
+    }
+  </nav>
+</header>

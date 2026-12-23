@@ -1,0 +1,15 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(155deg, transparent 30%, #050505 48% 58%, transparent 75%),
+    radial-gradient(90% 70% at 70% 20%, #6a6a6a, #050505);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
