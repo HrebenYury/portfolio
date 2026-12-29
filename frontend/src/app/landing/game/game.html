@@ -1,9 +1,58 @@
-<div class="stage reveal">
-  <h2>Game</h2>
-  <div class="card">[The game goes here]</div>
+<h2>Game</h2>
+<p class="lead">Sisyphus has had enough of the boulder. How far can he run?</p>
 
-  <section>
-    <h3>Leaderboard</h3>
-    <p>[Scores will come from the .NET API]</p>
-  </section>
+<div class="field" #field [class.running]="phase() === 'running'">
+  <canvas
+    #canvas
+    tabindex="0"
+    role="img"
+    aria-label="Sisyphus running downhill from his boulder"
+    (pointerdown)="jump()"
+    (contextmenu)="$event.preventDefault()"
+  ></canvas>
+
+  @if (phase() !== 'ready') {
+    <div class="hud container">
+      @if (phase() === 'running') {
+        <button type="button" aria-label="Pause" (click)="pause()"></button>
+      }
+      <span>{{ meters() }} m</span>
+    </div>
+  }
+  @if (phase() !== 'running') {
+    <div class="message">
+      @switch (phase()) {
+        @case ('ready') {
+          <button type="button" class="button" (click)="start()">Start</button>
+          <p class="keys">
+            <span><kbd>Space</kbd> jump, twice to go higher</span>
+            <span><kbd>↓</kbd> duck under bats</span>
+          </p>
+        }
+        @case ('paused') {
+          <button type="button" class="button" (click)="start()">Keep running</button>
+        }
+        @case ('over') {
+          <p role="status">{{ result() }}</p>
+          <button type="button" class="button" (click)="start()">Try again</button>
+        }
+      }
+    </div>
+  }
+</div>
+
+<div class="touch">
+  <button
+    type="button"
+    (pointerdown)="duck(true)"
+    (pointerup)="duck(false)"
+    (pointercancel)="duck(false)"
+    (pointerleave)="duck(false)"
+    (contextmenu)="$event.preventDefault()"
+  >
+    Duck <small>under bats</small>
+  </button>
+  <button type="button" (pointerdown)="jump()" (contextmenu)="$event.preventDefault()">
+    Jump <small>twice to go higher</small>
+  </button>
 </div>
